@@ -1,0 +1,13 @@
+{
+  "generate": {
+    "clients": true,
+    "servers": false,
+    "messages": true
+  },
+  "generatedSource": {
+    "accessLevel": "internal"
+  },
+  "protoc": {
+    "executablePath": "/opt/anaconda3/bin/protoc"
+  }
+}
