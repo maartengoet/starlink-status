@@ -444,7 +444,9 @@ struct LocalStarlinkProvider: StarlinkDataProvider {
         diagnostics: SpaceX_API_Device_DishGetDiagnosticsResponse?
     ) -> Double? {
         if let status, status.hasObstructionStats {
-            return percentFromObstructionFraction(status.obstructionStats.fractionObstructed)
+            // `fractionObstructed` is the learned sky-map obstruction fraction and can drift upward
+            // as the dish observes more patches. `timeObstructed` is the service-impacting percentage.
+            return percentFromObstructionFraction(status.obstructionStats.timeObstructed)
         }
 
         if diagnostics?.alerts.obstructed == true {

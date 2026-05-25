@@ -4,6 +4,13 @@ Native macOS menu bar app for monitoring a Starlink Mini through the local dish 
 
 ![Starlink Status menu bar popover](starlink-status.png)
 
+## Install
+
+```bash
+brew tap maartengoet/tap
+brew install --cask starlink-status
+```
+
 ## Features
 
 - Live local Starlink status via `192.168.100.1:9200`
@@ -14,17 +21,3 @@ Native macOS menu bar app for monitoring a Starlink Mini through the local dish 
 - Start at login
 - Dutch and English labels
 - Normal, large, and extra large text sizes
-
-## Build
-
-```bash
-./scripts/build_app_bundle.sh
-open -n "build/Starlink Status.app"
-```
-
-## Release
-
-```bash
-CONFIGURATION=release ./scripts/build_app_bundle.sh
-ditto -c -k --sequesterRsrc --keepParent "build/Starlink Status.app" "build/Starlink Status.zip"
-```
